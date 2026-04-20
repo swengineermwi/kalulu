@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--component-padding);
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-child {
+            flex: 0 0 auto;
+            width: 85vw;
+            max-width: 400px;
+            scroll-snap-align: center;
+        }
+    </style>
+<script defer src="main.js"></script></head>
+
+<body>
+    <!-- <header class="position-sticky top-0 z-index-header bg-white bg-opacity-90% backdrop-blur-10 border-bottom">
+        <div class="container flex justify-between items-center padding-y-sm">
+            <a href="#" class="text-decoration-none flex items-center">
+                <img id="logo" width="80" alt="App Logo">
+            </a>
+
+            <nav class="hide flex@md">
+                <ul class="flex gap-md text-sm font-medium">
+                    <li><a href="#" class="link-subtle color-contrast-high text-decoration-none">How it Works</a></li>
+                    <li><a href="#" class="link-subtle color-contrast-high text-decoration-none">Features</a></li>
+                    <li><a href="#" class="link-subtle color-contrast-high text-decoration-none">Support</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex gap-sm items-center">
+                <a href="./app/" class="btn btn--subtle btn--sm">Login</a>
+                <a href="#" class="btn btn--primary btn--sm padding-x-md">Get the App</a>
+            </div>
+        </div>
+    </header> -->
+
+    <div class="container">
+        <div class="position-relative margin-top-md">
+            <div class="position-absolute top-0 width-100%">
+                <header class="f-header position-relative js-f-header">
+                    <div class="f-header__mobile-content container max-width-lg">
+                        <a href="#0" class="f-header__logo">
+                            <img id="logo" width="80" alt="App Logo">
+                        </a>
+
+                        <button class="reset anim-menu-btn js-anim-menu-btn f-header__nav-control js-tab-focus"
+                            aria-label="Toggle menu">
+                            <i class="anim-menu-btn__icon anim-menu-btn__icon--close" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="f-header__nav" role="navigation">
+                        <div class="f-header__nav-grid justify-between@md container max-width-lg">
+                            <ul class="f-header__list flex-grow flex-basis-0">
+                                <li class="f-header__item"><a href="#0" class="f-header__link js-tab-focus"
+                                        aria-current="page">Home</a></li>
+                                <li class="f-header__item">
+                                    <a href="#0" class="f-header__link">
+                                        <span>Solutions</span>
+                                        <svg class="f-header__dropdown-icon icon" aria-hidden="true"
+                                            viewBox="0 0 12 12">
+                                            <path
+                                                d="M9.943,4.269A.5.5,0,0,0,9.5,4h-7a.5.5,0,0,0-.41.787l3.5,5a.5.5,0,0,0,.82,0l3.5-5A.5.5,0,0,0,9.943,4.269Z" />
+                                        </svg>
+                                    </a>
+
+                                    <ul class="f-header__dropdown">
+                                        <li><a href="#0" class="f-header__dropdown-link">Sub Nav Item One</a></li>
+                                        <li><a href="#0" class="f-header__dropdown-link">Sub Nav Item Two</a></li>
+                                        <li><a href="#0" class="f-header__dropdown-link">Sub Nav Item Three</a></li>
+                                        <li><a href="#0" class="f-header__dropdown-link">Sub Nav Item Four</a></li>
+                                        <li><a href="#0" class="f-header__dropdown-link">Sub Nav Item Five</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="f-header__item"><a href="#0" class="f-header__link">Contact</a></li>
+                            </ul>
+
+                            <div class="f-header__nav-logo-wrapper flex-grow flex-basis-0 justify-center@md">
+                                <a href="#0" class="f-header__logo">
+                                    <img class="radius-50%" id="logo2" width="80" alt="App Logo">
+                                </a>
+                            </div>
+
+                            <ul class="f-header__list flex-grow flex-basis-0 justify-end@md">
+                                <li class="f-header__item"><a href="./app/" class="f-header__link">Login</a></li>
+                                <li class="f-header__item"><a href="./app/" class="f-header__btn btn btn--primary">Get
+                                        Started</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </header>
+            </div>
+
+            <div class="loop-slideshow slideshow slideshow--ratio-16:9 slideshow--transition-slide js-loop-slideshow"
+                data-autoplay-interval="5000" data-swipe="on">
+                <p class="sr-only">Slideshow Items</p>
+
+                <ul class="slideshow__content margin-bottom-xs" data-custom-cursor="loop-slideshow-cursor-arrow"
+                    id="loop-slideshow-1">
+                    <li class="slideshow__item js-slideshow__item"
+                        style="background-image: url('https://plus.unsplash.com/premium_vector-1746558393792-76d857aec0aa?q=80&w=2664&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+                        <p class='sr-only'>Slideshow item 1 description</p>
+                        <!-- https://images.unsplash.com/photo-1617909517211-c4e4275bf5b6?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D -->
+                        <div class="position-absolute bottom-0 width-100%">
+                            <h1 class="padding-xl bold">Dummy heading here</h1>
+                        </div>
+                    </li>
+
+                    <li class="slideshow__item js-slideshow__item"
+                        style="background-image: url('https://plus.unsplash.com/premium_vector-1764993497167-4e464bdf9510?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+                        <p class='sr-only'>Slideshow item 2 description</p>
+                    </li>
+
+                    <li class="slideshow__item js-slideshow__item"
+                        style="background-image: url('https://plus.unsplash.com/premium_vector-1722815642620-397b2506de35?q=80&w=2534&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+                        <p class='sr-only'>Slideshow item 3 description</p>
+                        <!-- https://images.unsplash.com/photo-1526367790999-0150786686a2?q=80&w=2671&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D -->
+                    </li>
+                </ul>
+
+                <button class="reset loop-slideshow__pause-btn btn-states no-js:is-hidden js-loop-slideshow__pause-btn"
+                    aria-controls="loop-slideshow-1" aria-pressed="false" aria-label="pause slideshow">
+                    <span class="btn-states__content-a inline-flex">
+                        <svg class="icon icon--xs" viewBox="0 0 16 16">
+                            <title>Pause</title>
+                            <g fill="currentColor">
+                                <path
+                                    d="M5,1H2C1.4,1,1,1.4,1,2v12c0,0.6,0.4,1,1,1h3c0.6,0,1-0.4,1-1V2C6,1.4,5.6,1,5,1z">
+                                </path>
+                                <path
+                                    d="M14,1h-3c-0.6,0-1,0.4-1,1v12c0,0.6,0.4,1,1,1h3c0.6,0,1-0.4,1-1V2C15,1.4,14.6,1,14,1z">
+                                </path>
+                            </g>
+                        </svg>
+                    </span>
+
+                    <span class="btn-states__content-b inline-flex">
+                        <svg class="icon icon--xs" viewBox="0 0 16 16">
+                            <title>Play</title>
+                            <g fill="currentColor">
+                                <path
+                                    d="M13.6,7.2l-10-7C2.9-0.3,2,0.2,2,1v14c0,0.8,0.9,1.3,1.6,0.8l10-7C14.1,8.4,14.1,7.6,13.6,7.2z">
+                                </path>
+                            </g>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- custom cursors -->
+    <div id="loop-slideshow-cursor-arrow" class="c-cursor loop-slideshow-cursor js-c-cursor" aria-hidden="true">
+        <svg class="c-cursor__img" width="86" height="86" viewBox="0 0 86 86">
+            <circle cx="43" cy="43" r="42" fill="#0000FF" opacity="0.85" />
+            <line x1="22" y1="43" x2="64" y2="43" fill="none" stroke="#fff" stroke-linecap="round"
+                stroke-linejoin="round" stroke-width="2" />
+            <polyline points="35 30 22 43 35 56" fill="none" stroke="#fff" stroke-linecap="round"
+                stroke-linejoin="round" stroke-width="2" />
+        </svg>
+    </div>
+
+    <section id="features" class="scroll-container padding-y-xl hide"></section>
+
+    <section id="feature-bg">
+        <div class="container max-width-adaptive-md">
+            <div class="padding-y-xl">
+                <div class="tab-features-v2 js-tabs" data-show-panel-class="tab-features-v2__panel--display"
+                    data-hide-panel-class="tab-features-v2__panel--hide">
+                    <div class="grid gap-md items-center@md">
+                        <div class="col-6@md">
+                            <ul id="features2" class="tab-features-v2__controls-list js-tabs__controls"
+                                aria-label="Tabs navigation">
+                                <!-- <li>
+                        <a href="#tab-features-1" class="tab-features-v2__control" aria-selected="true">
+                            <span class="tab-features-v2__control-title">Navigations</span>
+                            <span class="tab-features-v2__control-description">Lorem ipsum dolor sit amet consectetur
+                                adipisicing elit</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#tab-features-2" class="tab-features-v2__control">
+                            <span class="tab-features-v2__control-title">Image Galleries</span>
+                            <span class="tab-features-v2__control-description">Lorem ipsum dolor sit amet
+                                consectetur</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#tab-features-3" class="tab-features-v2__control">
+                            <span class="tab-features-v2__control-title">Animations</span>
+                            <span class="tab-features-v2__control-description">Lorem ipsum dolor sit amet consectetur
+                                adipisicing elit</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#tab-features-4" class="tab-features-v2__control">
+                            <span class="tab-features-v2__control-title">Controls</span>
+                            <span class="tab-features-v2__control-description">Lorem ipsum dolor sit amet consectetur
+                                adipisicing</span>
+                        </a>
+                    </li> -->
+
+                                <li class="tab-features-v2__text-crop-gradient" aria-hidden="true"></li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-features-v2__panels col-6@md js-tabs__panels" id="feature-figures">
+                            <!-- <section id="tab-features-1" class="tab-features-v2__panel js-tabs__panel">
+                    <img class="block width-100% radius-md" src="../../../app/assets/img/tabbed-features-v2-img-1.png"
+                        alt="Image description">
+                </section>
+
+                <section id="tab-features-2" class="tab-features-v2__panel js-tabs__panel">
+                    <img class="block width-100% radius-md" src="../../../app/assets/img/tabbed-features-v2-img-2.png"
+                        alt="Image description">
+                </section>
+
+                <section id="tab-features-3" class="tab-features-v2__panel js-tabs__panel">
+                    <img class="block width-100% radius-md" src="../../../app/assets/img/tabbed-features-v2-img-3.png"
+                        alt="Image description">
+                </section>
+
+                <section id="tab-features-4" class="tab-features-v2__panel js-tabs__panel">
+                    <img class="block width-100% radius-md" src="../../../app/assets/img/tabbed-features-v2-img-4.png"
+                        alt="Image description">
+                </section> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="position-relative z-index-1 padding-y-xl border-top">
+        <div class="container max-width-adaptive-md">
+            <div class="margin-bottom-xl">
+                <h1 class="text-center">How it works</h1>
+
+                <ul class="radio-switch ">
+                    <li class="radio-switch__item">
+                        <input class="radio-switch__input ri5-sr-only" type="radio" name="radio-switch-name"
+                            id="radio-1" value="" checked>
+                        <label class="radio-switch__label" for="radio-1">Customer</label>
+                    </li>
+
+                    <li class="radio-switch__item">
+                        <input class="radio-switch__input ri5-sr-only" type="radio" name="radio-switch-name" id="radio-2" value="">
+                        <label class="radio-switch__label" for="radio-2">Rider</label>
+                        <div aria-hidden="true" class="radio-switch__marker"></div>
+                    </li>
+                </ul>
+            </div>
+
+            <ol id="how" class="hiw-list">
+                <!-- <li class="hiw-list__item">
+                    <div class="hiw-list__item-inner">
+                        <div class="hiw-list__counter" aria-hidden="true"></div>
+
+                        <div class="flex-grow">
+                            <div class="hiw-list__content grid gap-md items-center@md">
+                                <figure class="col-6@md">
+                                    <img class="block width-100%"
+                                        src="https://codyhouse.co/app/assets/img/how-it-works-img-1.png"
+                                        alt="Image description">
+                                </figure>
+
+                                <div class="col-6@md">
+                                    <div class="text-component">
+                                        <h2 class="text-lg">Title Step Two</h2>
+                                        <p class="color-contrast-medium">Lorem ipsum dolor sit amet consectetur
+                                            adipisicing elit. Nihil consectetur id qui in nulla debitis saepe.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="hiw-list__item">
+                    <div class="hiw-list__item-inner">
+                        <div class="hiw-list__counter" aria-hidden="true"></div>
+
+                        <div class="flex-grow">
+                            <div class="hiw-list__content grid gap-md items-center@md">
+                                <figure class="col-6@md">
+                                    <img class="block width-100%"
+                                        src="https://codyhouse.co/app/assets/img/how-it-works-img-2.png"
+                                        alt="Image description">
+                                </figure>
+
+                                <div class="col-6@md">
+                                    <div class="text-component">
+                                        <h2 class="text-lg">Title Step Three</h2>
+                                        <p class="color-contrast-medium">Lorem ipsum dolor sit amet, consectetur
+                                            adipisicing elit. In qui quos nostrum amet assumenda.</p>
+                                    </div>
+
+                                    <div class="margin-top-md">
+                                        <div class="flex gap-xs">
+                                            <img id="google-play-img"
+                                                style="height: 50px; background: #eee; border-radius: 6px;"
+                                                alt="Google Play">
+
+                                            <img id="app-store-img"
+                                                style="height: 50px; background: #eee; border-radius: 6px;"
+                                                alt="App Store">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li> -->
+            </ol>
+        </div>
+    </section>
+
+    <section id="footer-bg">
+        <section class="contact-v2 position-relative z-index-1 padding-y-xl border-top">
+            <div class="container max-width-xs margin-bottom-lg">
+                <div class="text-component text-center">
+                    <h1>Contact Us</h1>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ducimus eos impedit nesciunt voluptates
+                        magni vero itaque.</p>
+                </div>
+            </div>
+
+            <div class="container max-width-lg">
+                <div class="margin-bottom-lg">
+                    <dl class="details-list details-list--rows grid details-list--cols@md">
+                        <div class="details-list__item padding-y-md padding-x-md@md text-center@md col-4@md">
+                            <dt class="font-bold margin-bottom-xxs">Address</dt>
+
+                            <dd class="line-height-md">
+                                Mufulira, Zambia
+                            </dd>
+                        </div>
+
+                        <div class="details-list__item padding-y-md padding-x-md@md text-center@md col-4@md">
+                            <dt class="font-bold margin-bottom-xxs">Email</dt>
+                            <dd>
+                                <a href="mailto:webmaster@example.com">info@kalulu.delivery</a>
+                            </dd>
+                        </div>
+
+                        <div class="details-list__item padding-y-md padding-x-md@md text-center@md col-4@md">
+                            <dt class="font-bold margin-bottom-xxs">Phone</dt>
+                            <dd class="line-height-md">
+                                <p><a href="tel:+260 972914678">+260 972914678</a></p>
+                                <p class="color-contrast-medium">Mon - Fri, 9AM - 5PM</p>
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div role="application" class="google-maps google-maps--ratio-3:1 radius-md js-google-maps hide"
+                    data-coordinates="51.5658015,-0.40339"><!-- Google Map --></div>
+            </div>
+        </section>
+        <!-- 
+  ⚠️ Make sure to include the Google Maps script right before your page body closing tag
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initGoogleMap"></script> 
+  Replace 'YOUR_API_KEY' with your google maps API key
+-->
+
+        <footer class="footer-v4 padding-y-lg">
+            <div class="container max-width-lg">
+                <nav class="footer-v4__nav">
+                    <ul class="footer-v4__nav-list">
+                        <li class="footer-v4__nav-item"><a href="#0">Pricing</a></li>
+                        <li class="footer-v4__nav-item"><a href="#0">Teams</a></li>
+                        <li class="footer-v4__nav-item"><a href="#0">Updates</a></li>
+                        <li class="footer-v4__nav-item"><a href="#0">Features</a></li>
+                        <li class="footer-v4__nav-item"><a href="#0">Integrations</a></li>
+                        <li class="footer-v4__nav-item"><a href="#0">Support</a></li>
+                        <li class="footer-v4__nav-item"><a href="#0">Documentation</a></li>
+                        <li class="footer-v4__nav-item"><a href="#0">Company</a></li>
+                        <li class="footer-v4__nav-item"><a href="#0">Customers</a></li>
+                        <li class="footer-v4__nav-item"><a href="#0">Our story</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-v4__log">
+                    <a href="#0">
+                        <img id="logo3" class="radius-50%" width="80" alt="App Logo">
+                    </a>
+                </div>
+
+                <p class="footer-v4__print">&copy; Copyright. All rights reserved.</p>
+
+                <div class="footer-v4__socials">
+                    <a href="#0">
+                        <svg class="icon" viewBox="0 0 16 16">
+                            <title>Follow us on Twitter</title>
+                            <g>
+                                <path
+                                    d="M16,3c-0.6,0.3-1.2,0.4-1.9,0.5c0.7-0.4,1.2-1,1.4-1.8c-0.6,0.4-1.3,0.6-2.1,0.8c-0.6-0.6-1.5-1-2.4-1 C9.3,1.5,7.8,3,7.8,4.8c0,0.3,0,0.5,0.1,0.7C5.2,5.4,2.7,4.1,1.1,2.1c-0.3,0.5-0.4,1-0.4,1.7c0,1.1,0.6,2.1,1.5,2.7 c-0.5,0-1-0.2-1.5-0.4c0,0,0,0,0,0c0,1.6,1.1,2.9,2.6,3.2C3,9.4,2.7,9.4,2.4,9.4c-0.2,0-0.4,0-0.6-0.1c0.4,1.3,1.6,2.3,3.1,2.3 c-1.1,0.9-2.5,1.4-4.1,1.4c-0.3,0-0.5,0-0.8,0c1.5,0.9,3.2,1.5,5,1.5c6,0,9.3-5,9.3-9.3c0-0.1,0-0.3,0-0.4C15,4.3,15.6,3.7,16,3z">
+                                </path>
+                            </g>
+                        </svg>
+                    </a>
+
+                    <a href="#0">
+                        <svg class="icon" viewBox="0 0 16 16">
+                            <title>Follow us on Youtube</title>
+                            <g>
+                                <path
+                                    d="M15.8,4.8c-0.2-1.3-0.8-2.2-2.2-2.4C11.4,2,8,2,8,2S4.6,2,2.4,2.4C1,2.6,0.3,3.5,0.2,4.8C0,6.1,0,8,0,8 s0,1.9,0.2,3.2c0.2,1.3,0.8,2.2,2.2,2.4C4.6,14,8,14,8,14s3.4,0,5.6-0.4c1.4-0.3,2-1.1,2.2-2.4C16,9.9,16,8,16,8S16,6.1,15.8,4.8z M6,11V5l5,3L6,11z">
+                                </path>
+                            </g>
+                        </svg>
+                    </a>
+
+                    <a href="#0">
+                        <svg class="icon" viewBox="0 0 16 16">
+                            <title>Follow us on Github</title>
+                            <g>
+                                <path
+                                    d="M8,0.2c-4.4,0-8,3.6-8,8c0,3.5,2.3,6.5,5.5,7.6 C5.9,15.9,6,15.6,6,15.4c0-0.2,0-0.7,0-1.4C3.8,14.5,3.3,13,3.3,13c-0.4-0.9-0.9-1.2-0.9-1.2c-0.7-0.5,0.1-0.5,0.1-0.5 c0.8,0.1,1.2,0.8,1.2,0.8C4.4,13.4,5.6,13,6,12.8c0.1-0.5,0.3-0.9,0.5-1.1c-1.8-0.2-3.6-0.9-3.6-4c0-0.9,0.3-1.6,0.8-2.1 c-0.1-0.2-0.4-1,0.1-2.1c0,0,0.7-0.2,2.2,0.8c0.6-0.2,1.3-0.3,2-0.3c0.7,0,1.4,0.1,2,0.3c1.5-1,2.2-0.8,2.2-0.8 c0.4,1.1,0.2,1.9,0.1,2.1c0.5,0.6,0.8,1.3,0.8,2.1c0,3.1-1.9,3.7-3.7,3.9C9.7,12,10,12.5,10,13.2c0,1.1,0,1.9,0,2.2 c0,0.2,0.1,0.5,0.6,0.4c3.2-1.1,5.5-4.1,5.5-7.6C16,3.8,12.4,0.2,8,0.2z">
+                                </path>
+                            </g>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </section>
+</body>
+
+</html>

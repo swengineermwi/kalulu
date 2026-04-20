@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Dashboard</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet">
+<script defer src="../app.js"></script></head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo">🍜</div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" aria-label="Home">
+          <span class="dot"></span>
+        </button>
+        <button class="nav-btn" aria-label="Favorites">❤</button>
+        <button class="nav-btn" aria-label="Chat">✉</button>
+        <button class="nav-btn" aria-label="Settings">⚙</button>
+        <button class="nav-btn" aria-label="Logout">⇦</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="main-header">
+        <div>
+          <p class="eyebrow">Today Menu 😊</p>
+          <h1>Hello Jeremy,</h1>
+        </div>
+
+        <!-- <div class="search-wrapper">
+          <input type="text" placeholder="Search by food name">
+          <span class="search-icon">⌕</span>
+        </div> -->
+
+        <div class="locality-chip" id="locality-chip">
+          <div class="avatar">📍</div>
+          
+          <div>
+            <p class="name">Select Location</p>
+            <span class="label">Locality</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-text">
+          <p class="hero-label">Parcel Tracker</p>
+          <h2 id="hero-greeting">Hello User,</h2>
+          <p>Enter your tracking number below to see the status of your delivery.</p>
+          <form id="track-parcel-form" class="track-form">
+            <input type="text" id="tracking-input" placeholder="Tracking Number (e.g. IFqJ...)" required>
+            <button type="submit" class="primary">Track</button>
+          </form>
+        </div>
+
+        <div class="hero-graphic" id="hero-graphic" aria-hidden="true">
+          <div class="bike"></div>
+          <div class="shapes">
+            <span></span><span></span><span></span>
+      </section>
+
+      <div id="tracking-result-area" style="display: none;">
+        <div class="section-heading">
+          <h3>Tracking Details</h3>
+          <button class="link" id="clear-tracking">Clear</button>
+        </div>
+        <div id="tracking-card-container"></div>
+      </div>
+
+      <section class="map-card" id="map-section">
+        <div id="map"></div>
+      </section>
+
+      <section class="recent-deliveries-card">
+        <div class="section-heading">
+          <h3>Recent Deliveries</h3>
+          <button class="link">View All</button>
+        </div>
+
+        <div class="deliveries-scroll-container">
+          <article class="delivery-item-card">
+            <div class="item-icon">📄</div>
+            <div class="menu-info">
+              <h4>Documents to CBD</h4>
+              <p class="rating">ID: #829301</p>
+              <div class="price-row">
+                <span class="price">Delivered</span>
+                <span class="status-badge completed" style="font-size: 0.7rem; padding: 0.2rem 0.6rem;">Success</span>
+              </div>
+            </div>
+          </article>
+          <article class="delivery-item-card">
+            <div class="item-icon">💻</div>
+            <div class="menu-info">
+              <h4>Laptop to Airport</h4>
+              <p class="rating">ID: #992812</p>
+              <div class="price-row">
+                <span class="price">In Transit</span>
+                <span class="status-badge pending" style="font-size: 0.7rem; padding: 0.2rem 0.6rem;">Track</span>
+              </div>
+            </div>
+          </article>
+          <article class="delivery-item-card">
+            <div class="item-icon">📦</div>
+            <div class="menu-info">
+              <h4>Care Package</h4>
+              <p class="rating">ID: #112233</p>
+              <div class="price-row">
+                <span class="price">Cancelled</span>
+                <span class="status-badge cancelled" style="font-size: 0.7rem; padding: 0.2rem 0.6rem;">View</span>
+              </div>
+            </div>
+          </article>
+          <article class="delivery-item-card">
+            <div class="item-icon">🛍️</div>
+            <div class="menu-info">
+              <h4>Groceries</h4>
+              <p class="rating">ID: #778899</p>
+              <div class="price-row">
+                <span class="price">Processing</span>
+                <span class="status-badge pending" style="font-size: 0.7rem; padding: 0.2rem 0.6rem;">Track</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="order-panel">
+      <section class="delivery-request">
+        <div class="section-heading">
+          <h3>Request Delivery</h3>
+        </div>
+
+        <form id="delivery-request-form" class="request-form">
+          <div class="input-group">
+            <label for="pickup-location">Pickup Location</label>
+            <input type="text" id="pickup-location" placeholder="Enter pickup address" required>
+          </div>
+
+          <div class="input-group">
+            <label for="dropoff-location">Drop-off Location</label>
+            <input type="text" id="dropoff-location" placeholder="Enter drop-off address" required>
+          </div>
+
+          <button type="submit" class="checkout">Request Delivery</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+
+  <div class="auth-overlay" id="auth-overlay" aria-live="polite">
+    <div class="auth-card status" id="auth-status-card">
+      <p class="eyebrow">Please wait</p>
+      <h2>Checking your account…</h2>
+      <p>We are verifying your session to keep your orders secure.</p>
+      <div class="loader" aria-hidden="true"></div>
+    </div>
+    <div class="auth-card options" id="auth-options-card">
+      <p class="eyebrow">Sign in required</p>
+      <h2>Sign in to continue</h2>
+      <p class="subtitle">Use your email credentials to continue managing your orders.</p>
+      <form id="email-signin-form" class="auth-form" autocomplete="on">
+        <label for="email-input">Email address</label>
+        <input id="email-input" name="email" type="email" placeholder="you@example.com" required>
+        <label for="password-input">Password</label>
+        <input id="password-input" name="password" type="password" placeholder="Enter password" required>
+        <button type="submit" class="primary">Sign In</button>
+        <p class="form-error" id="email-error" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <section class="mobile-download">
+    <div>
+      <p class="eyebrow">Download App</p>
+      <h2>Your delivery service, now in your pocket</h2>
+      <p>Track orders, reorder in one tap, and never miss a deal. Grab our mobile app today.</p>
+    </div>
+
+    <div class="stores">
+      <a href="#" class="store-card">
+        <img id="google-play-img" alt="Download on Google Play">
+      </a>
+      
+      <a href="#" class="store-card">
+        <img id="app-store-img" alt="Download on the App Store">
+      </a>
+    </div>
+  </section>
+
+  <div class="auth-overlay" id="location-picker-modal" style="display: none;" aria-hidden="true">
+    <div class="auth-card" style="max-width: 500px; width: 90%;">
+      <div class="section-heading" style="margin-bottom: 1rem;">
+        <h3>Select Location</h3>
+        <button id="close-picker-modal" style="font-size: 1.5rem;">&times;</button>
+      </div>
+      <div id="picker-map"
+        style="height: 300px; width: 100%; border-radius: 1rem; margin-bottom: 1rem; background: #eee;"></div>
+      <div class="input-group" style="margin-bottom: 1rem;">
+        <label for="picker-input">Coordinates / Address</label>
+        <input type="text" id="picker-input" placeholder="Lat, Lng or Address">
+      </div>
+      <button id="confirm-location" class="primary" style="width: 100%;">Confirm Location</button>
+    </div>
+  </div>
+</body>
+
+</html>

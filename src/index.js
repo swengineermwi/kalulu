@@ -1,2 +1,2 @@
-import './style.css'
+import './css/style.min.css'
 

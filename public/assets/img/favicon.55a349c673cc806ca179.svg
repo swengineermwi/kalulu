@@ -1,0 +1,18 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Zambia Artificial Intelligence app icon</title>
+  <desc id="desc">A temporary monogram icon for Zambia Artificial Intelligence.</desc>
+  <defs>
+    <linearGradient id="bg" x1="64" y1="40" x2="448" y2="472" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17110A"/>
+      <stop offset="1" stop-color="#2A1C10"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="365" y1="92" x2="431" y2="158" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB21D"/>
+      <stop offset="1" stop-color="#FF642C"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="132" fill="url(#bg)"/>
+  <circle cx="398" cy="125" r="34" fill="url(#accent)"/>
+  <path d="M334 108H157V148H273L168 284V322H355V282H228L334 145V108Z" fill="#FFFDF8"/>
+  <path d="M156 385C191 373 225 367 259 367C293 367 327 373 356 385" stroke="#AC801A" stroke-width="24" stroke-linecap="round"/>
+</svg>
